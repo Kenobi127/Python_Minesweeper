@@ -1,47 +1,46 @@
-# 💣 Minesweeper (Tkinter & CLI)
+# Minesweeper
 
-A desktop implementation of the classic Minesweeper game built in Python using Tkinter, featuring custom graphics, and an alternative terminal-based CLI mode.
+The classic Minesweeper game written in Python. It has two versions: one with a
+window (16x16 with 40 mines), made with Tkinter, and one that is played in the
+terminal (9x9 with 10 mines).
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue.svg)
-![License: PolyForm NC](https://img.shields.io/badge/License-PolyForm%20NC-blue)
+## How it works
 
----
+- **First click:** the mines are placed after the first square is opened, so it is
+  never a mine.
+- **Empty areas:** when the opened square has no mines around it, a recursive function
+  opens the squares next to it, and continues until it finds numbers.
+- **Flags:** a square can be marked with a flag, and the flag can be removed.
+- **Counters:** the window version shows a mine counter and a timer that starts on the
+  first click.
 
-## ✨ Features
+## Controls
 
-* **Interactive GUI:** Built with Tkinter, featuring custom flag and mine graphics, dynamic counters, and real-time game tracking.
-* **First-Click Protection:** Guarantees that the player's initial click is never a mine.
-* **Recursive Clearance:** Automatically expands empty regions when clicking zero-mine cells.
-* **Cross-Platform Compatibility:** Uses modern `pathlib` for relative asset loading across Windows, macOS, and Linux.
-* **Dual Interface:** Includes both the primary GUI application and a standalone terminal/CLI version.
+| Action | Window | Terminal |
+|--------|--------|----------|
+| Open a square | Left click | Enter its position |
+| Add or remove a flag | Right click | Enter its position, then `F` |
 
----
+## Running
 
-## 🚀 Getting Started
+You need Python 3.8 or higher. Tkinter is included with Python on Windows and macOS.
+There is nothing else to install. Run it from the project folder:
 
-### Prerequisites
+| Version | Command |
+|---------|---------|
+| Window | `python src/tkinter_version.py` |
+| Terminal | `python cli/terminal_version.py` |
 
-* Python 3.8 or higher.
-* Tkinter (included with standard Python installations on Windows and macOS).
+## Project structure
 
-### Running the GUI Application
-
-From the root project directory, run:
-
-```bash
-python src/tkinter_version.py
+```
+src/
+  tkinter_version.py    the version with a window
+cli/
+  terminal_version.py   the terminal version
+assets/                 the flag and mine images
 ```
 
-### Running the Terminal Version
+## License
 
-If you want to play the command-line version:
-
-```bash
-python cli/terminal_version.py
-```
-
----
-
-## Author
-
-**Mateo Lopez Moncaleano**
+PolyForm Noncommercial 1.0.0

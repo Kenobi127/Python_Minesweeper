@@ -15,25 +15,9 @@ board2 = [["+" for _ in range(X)] for _ in range(Y)]    #game board
 
 def main():
     global emptySquares
-    numMines = MINES
     minesLeft = MINES
     movesList = []
-
-    while numMines!=0:                          #loop that sets the mines 
-        yrand = random.randint(0,Y-1)
-        xrand = random.randint(0,X-1)
-
-        if(board[yrand][xrand] != "x"):
-            board[yrand][xrand] = "x"
-            numMines -= 1
-            MarkNumber(yrand-1, xrand-1)        #top left
-            MarkNumber(yrand-1, xrand)          #top
-            MarkNumber(yrand-1, xrand+1)        #top right
-            MarkNumber(yrand, xrand-1)          #left
-            MarkNumber(yrand, xrand+1)          #right 
-            MarkNumber(yrand+1, xrand-1)        #bottom left
-            MarkNumber(yrand+1, xrand)          #bottom
-            MarkNumber(yrand+1, xrand+1)        #bottom right
+    firstMove = True                            #the mines are set on the first move
 
     while True:                                 #loop that plays each turn
         print()
@@ -53,7 +37,7 @@ def main():
 
                 if not (0<=y1<Y) or not (0<=x1<X):  #out of bounds
                     print("Out of bounds.")
-                elif board2[y1][x1]!="+":           #not a "+" square
+                elif board2[y1][x1] not in ("+", "F"):  #already open
                     print("Invalid position")
                 else:                               #everything correct, exit loop
                     break                   
@@ -62,14 +46,25 @@ def main():
                 print("Enter a valid number.")
 
         mode = " "
-        mode = input('Enter "F" or "f" to flag a mine, otherwise enter any other character to continue: ')
+        mode = input('Enter "F" or "f" to flag a mine or remove a flag, otherwise enter any other character to continue: ')
 
 
-        if mode == "F" or mode == "f":                      #put a flag
+        if board2[y1][x1] == "F":                           #the square already has a flag
+            if mode == "F" or mode == "f":                  #remove the flag
+                movesList.append(f"{y1+1}, {x1+1} Flag removed")
+                board2[y1][x1] = "+"
+                minesLeft += 1
+            else:
+                print("That square has a flag, remove the flag first.")
+        elif mode == "F" or mode == "f":                    #put a flag
             movesList.append(f"{y1+1}, {x1+1} Flag")        #mark the move in the list
             board2[y1][x1] = "F"
             minesLeft -= 1
         else:
+            if firstMove:                                   #set the mines, but never on the first square opened
+                SetMines(y1, x1)
+                firstMove = False
+
             movesList.append(f"{y1+1}, {x1+1}")             #mark the move in the list
             if board[y1][x1] == "x":                        #case 1 it's a mine
                 movesList[-1] += " BOOOOM!!!"
@@ -137,6 +132,25 @@ def printBoard():
             print(f"{board2[y1][x1]}    ", end = "")
         print()
         print()
+
+#sets the mines in random squares, except in the position entered
+def SetMines(safeY, safeX):
+    numMines = MINES
+    while numMines!=0:
+        yrand = random.randint(0,Y-1)
+        xrand = random.randint(0,X-1)
+
+        if board[yrand][xrand] != "x" and not (yrand==safeY and xrand==safeX):
+            board[yrand][xrand] = "x"
+            numMines -= 1
+            MarkNumber(yrand-1, xrand-1)        #top left
+            MarkNumber(yrand-1, xrand)          #top
+            MarkNumber(yrand-1, xrand+1)        #top right
+            MarkNumber(yrand, xrand-1)          #left
+            MarkNumber(yrand, xrand+1)          #right 
+            MarkNumber(yrand+1, xrand-1)        #bottom left
+            MarkNumber(yrand+1, xrand)          #bottom
+            MarkNumber(yrand+1, xrand+1)        #bottom right
 
 #adds 1 to the position entered if 3 conditions met
 def MarkNumber(y1, x1):

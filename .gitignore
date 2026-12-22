@@ -5,6 +5,9 @@ __pycache__/
 # Virtual Environment (Matches your local .venv folder)
 .venv/
 
+# File created by the terminal version
+MineSweeperMoves.txt
+
 # PyInstaller build artifacts
 build/
 dist/

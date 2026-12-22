@@ -66,9 +66,6 @@ class MinesweeperBoard:
         # UI Initialization
         self.setup_ui()
 
-        # Timer
-        self.start_timer()
-
     def setup_ui(self):
         # UI
         self.frame1 = tk.Frame(self.root, bd=10, relief=tk.SUNKEN, bg="gray")
@@ -216,6 +213,7 @@ class MinesweeperBoard:
         if self.first_click:
             self.place_mines(y, x)
             self.first_click = False
+            self.start_timer()
 
         # mine
         if self.solution_board[y][x] == "x":
@@ -323,9 +321,8 @@ class MinesweeperBoard:
         self.shown = [[False for _ in range(self.cols)] for _ in range(self.rows)]
         self.flagged = [[False for _ in range(self.cols)] for _ in range(self.rows)]
 
-        # rebuild UI elements and start fresh timer
+        # rebuild UI elements (the timer starts again on the first click)
         self.setup_ui()
-        self.start_timer()
 
 
 def main():
@@ -338,7 +335,10 @@ def main():
     # Safely attach icon using pathlib
     icon_path = ASSETS_DIR / "flag.ico"
     if icon_path.exists():
-        root.iconbitmap(str(icon_path))
+        try:
+            root.iconbitmap(str(icon_path))
+        except tk.TclError:
+            pass  # .ico icons only work on Windows, so use the default icon
 
     _board = MinesweeperBoard(root, DEFAULT_ROWS, DEFAULT_COLS, DEFAULT_MINES)
     root.mainloop()
